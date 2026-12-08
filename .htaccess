@@ -7,3 +7,5 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
+RedirectMatch 302 ^/$ /mega-feirao-da-virada/
+RedirectMatch 302 ^/regulamento/?$ /mega-feirao-da-virada/regulamento/
