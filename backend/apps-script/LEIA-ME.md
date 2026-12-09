@@ -19,8 +19,10 @@ Esta pasta não é publicada no site (bloqueada no `.htaccess`).
 
 ## Aba de importação no Mobigestor
 
-No editor, escolha a função **setupImportacao** e clique em **Executar** (uma vez). Ela cria a aba **Importação Mobigestor**,
-que se atualiza sozinha. Para importar no Mobigestor: abra a aba e vá em **Arquivo > Fazer download > .csv** (ou .xlsx).
+No editor, escolha a função **setupImportacao** e clique em **Executar** (uma vez). Ela cria a aba **Importação Mobigestor**
+com os cadastros do momento (valores, sem fórmula: fórmulas gravadas pelo script davam #ERROR! na planilha em pt-BR).
+Ao reabrir a planilha aparece o menu **Mobigestor > Atualizar aba de importação**: use antes de cada importação.
+Depois: **Arquivo > Fazer download > .xlsx** (ou .csv).
 
 ## Depois de instalado
 
