@@ -17,6 +17,11 @@ Esta pasta não é publicada no site (bloqueada no `.htaccess`).
 5. Clique em **Implantar** e copie a **URL do app da Web**, que termina em `/exec`.
 6. Coloque essa URL em `js/vip.js`, na linha `var API = ...`, e publique o site.
 
+## Aba de importação no Mobigestor
+
+No editor, escolha a função **setupImportacao** e clique em **Executar** (uma vez). Ela cria a aba **Importação Mobigestor**,
+que se atualiza sozinha. Para importar no Mobigestor: abra a aba e vá em **Arquivo > Fazer download > .csv** (ou .xlsx).
+
 ## Depois de instalado
 
 - **Aba Lojas:** tem o PIN de 6 dígitos de cada loja. Passe cada PIN só ao gerente da loja.

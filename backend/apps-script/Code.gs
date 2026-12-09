@@ -67,6 +67,42 @@ function setup() {
   }
 }
 
+/* ---------- Importação no Mobigestor ---------- */
+
+// Tag de cada loja: a mesma usada na mensagem pronta do WhatsApp (js/vip.js).
+var IMPORT_TAGS = [
+  ['Pinauto Fiat Goiânia', '#MEGAFEIRAOGOIANIA'],
+  ['Pinauto Fiat SLMB', '#MEGAFEIRAOSLMB'],
+  ['Pinauto Porangatu', '#MEGAFEIRAOPORANGATU'],
+  ['Pinauto Fiat Uruaçu', '#MEGAFEIRAOURUACU'],
+  ['Pinauto Fiat Ceres', '#MEGAFEIRAOCERES']
+];
+var IMPORT_DEFAULT_TAG = '#MEGAFEIRAO';
+var IMPORT_CHANNEL = 'Landing page Mega Feirão';
+var IMPORT_DEPARTMENT = 'Venda de novos';
+
+// Cria a aba "Importação Mobigestor": nome, telefone, anotação, tag, canal e departamento,
+// montada por fórmula a partir de Cadastros (atualiza sozinha). Para importar: Arquivo > Fazer download > .csv ou .xlsx.
+// Rode uma vez pelo editor (escolha setupImportacao > Executar). Rodar de novo recria a fórmula.
+function setupImportacao() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Importação Mobigestor') || ss.insertSheet('Importação Mobigestor');
+  sh.clear();
+  sh.getRange(1, 1, 1, 6).setValues([['Nome', 'Telefone', 'Anotação', 'Tags', 'Canal', 'Departamento']]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  var tags = '{' + IMPORT_TAGS.map(function (t) { return '"' + t[0] + '","' + t[1] + '"'; }).join(';') + '}';
+  var f = '=ARRAYFORMULA(IFERROR(FILTER({' +
+    'Cadastros!C2:C,' +
+    '"55"&REGEXREPLACE(Cadastros!D2:D,"[^0-9]",""),' +
+    '"Passaporte VIP "&Cadastros!B2:B&" | Modelo: "&Cadastros!F2:F&" | Loja: "&Cadastros!G2:G&" | Cadastro: "&Cadastros!A2:A&" | Status: "&Cadastros!I2:I,' +
+    'IFERROR(VLOOKUP(Cadastros!G2:G,' + tags + ',2,FALSE),"' + IMPORT_DEFAULT_TAG + '"),' +
+    '"' + IMPORT_CHANNEL + '"&IF(Cadastros!M2:M<>""," ("&Cadastros!M2:M&")",""),' +
+    'IF(Cadastros!C2:C<>"","' + IMPORT_DEPARTMENT + '","")' +
+    '},Cadastros!C2:C<>""),""))';
+  sh.getRange('A2').setFormula(f);
+  sh.getRange('B:B').setNumberFormat('@');
+}
+
 /* ---------- Entrada HTTP ---------- */
 
 function doGet(e) {

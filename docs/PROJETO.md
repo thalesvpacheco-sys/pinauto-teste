@@ -105,7 +105,7 @@ O repositório **é a pasta pública do site**. Um push na branch `main` publica
 
 1. ~~Números de WhatsApp das lojas~~: recebidos da Pinauto e configurados. Falta a Mobiauto confirmar que estão no Mobigestor e como o menu de filas trata a mensagem com tag.
 2. Depois da confirmação: publicar e pedir à Mobiauto o teste do fluxo (lead chegando com a tag certa, de preferência na fila Venda de novos).
-3. **Modelo da planilha de importação** do Mobigestor, pedido à Mobiauto. Depois, criar uma aba ou exportação nesse formato.
+3. **Importação no Mobigestor:** a Mobiauto pediu colunas separadas com nome, telefone, anotação, tags, canal e departamento. A função `setupImportacao()` do `Code.gs` cria a aba "Importação Mobigestor", montada por fórmula a partir de Cadastros. O usuário precisa colar o `Code.gs` novo, rodar `setupImportacao` uma vez e conferir se a fórmula funcionou (ela não pôde ser testada fora do Google). Falta a Mobiauto confirmar o nome do departamento ("Venda de novos"), se a tag vai com ou sem `#` e o formato do telefone (55 + DDD + número).
 4. Saber quem da Pinauto importa a planilha e liberar o acesso para essa pessoa.
 5. Confirmar se o usuário já reimplantou o Apps Script com `REDEEM_CLOSES` de 20/12. A primeira implantação usava 25/12.
 6. Apagar a linha de teste "TESTE Apagar" (VIP-VGCHKY) da aba Cadastros antes da campanha.
