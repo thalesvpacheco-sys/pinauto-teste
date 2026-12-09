@@ -98,7 +98,7 @@ O repositório **é a pasta pública do site**. Um push na branch `main` publica
 ## 5. Status (atualizado em 09/12/2026)
 
 - **No ar** (commit `6055620`): LP gravando na planilha, passaporte com QR, `/validar/` com PIN, privacidade, regulamento corrigido. Testado no domínio real.
-- **Commitado na `main` local, mas SEM push** (o push publica o site; esperar a confirmação da Mobiauto): botão "Falar com a loja no WhatsApp" com as tags e os **números das lojas já configurados** em `js/vip.js` (`?v=2`), testados loja por loja no simulador. São telefones fixos com WhatsApp Business e menu de filas (Venda de novos, Agendamento etc.). Quem não escolheu loja vai para a matriz, em Goiânia. **Aguardando a Mobiauto confirmar** que os números estão no Mobigestor e se a tag entra antes da escolha da fila.
+- **No ar desde 09/12/2026:** botão "Falar com a loja no WhatsApp" com as tags e os números das lojas em `js/vip.js` (`?v=3`). Uruaçu usa (62) 2398-1914, o número ativo no Mobigestor segundo a Mobiauto, confirmado pela Pinauto. Os números são WhatsApp Business com menu de filas (Venda de novos, Agendamento etc.). Quem não escolheu loja vai para a matriz, em Goiânia. Falta testar uma mensagem real por loja e ver se a tag chega no Mobigestor antes da escolha da fila.
 - **Guia do vendedor:** Google Doc criado no Drive da Grifo. Ainda cita "link pessoal do vendedor" e "mensagem sugerida", que ficaram obsoletos com o novo fluxo. Precisa ser revisado.
 
 ## 6. Pendências
