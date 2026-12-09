@@ -69,15 +69,15 @@ function setup() {
 
 /* ---------- Importação no Mobigestor ---------- */
 
-// Tag de cada loja: a mesma usada na mensagem pronta do WhatsApp (js/vip.js).
+// Tag de cada loja na importação: texto simples, sem # (pedido da Mobiauto). Na mensagem do WhatsApp (js/vip.js) a tag leva #.
 var IMPORT_TAGS = [
-  ['Pinauto Fiat Goiânia', '#MEGAFEIRAOGOIANIA'],
-  ['Pinauto Fiat SLMB', '#MEGAFEIRAOSLMB'],
-  ['Pinauto Porangatu', '#MEGAFEIRAOPORANGATU'],
-  ['Pinauto Fiat Uruaçu', '#MEGAFEIRAOURUACU'],
-  ['Pinauto Fiat Ceres', '#MEGAFEIRAOCERES']
+  ['Pinauto Fiat Goiânia', 'Mega Feirao Goiania'],
+  ['Pinauto Fiat SLMB', 'Mega Feirao SLMB'],
+  ['Pinauto Porangatu', 'Mega Feirao Porangatu'],
+  ['Pinauto Fiat Uruaçu', 'Mega Feirao Uruacu'],
+  ['Pinauto Fiat Ceres', 'Mega Feirao Ceres']
 ];
-var IMPORT_DEFAULT_TAG = '#MEGAFEIRAO';
+var IMPORT_DEFAULT_TAG = 'Mega Feirao';
 var IMPORT_CHANNEL = 'Landing page Mega Feirão';
 var IMPORT_DEPARTMENT = 'Venda de novos';
 
@@ -103,7 +103,7 @@ function setupImportacao() {
     var src = r[C['Origem (utm_source)']];
     out.push([
       r[C['Nome']],
-      '55' + String(r[C['WhatsApp']]).replace(/\D/g, ''),
+      String(r[C['WhatsApp']]).replace(/\D/g, ''), // DDD + número, sem 55 (pedido da Mobiauto)
       'Passaporte VIP ' + r[C['Código']] + ' | Modelo: ' + r[C['Modelo de interesse']] + ' | Loja: ' + r[C['Loja de preferência']] +
         ' | Cadastro: ' + r[C['Data do cadastro']] + ' | Status: ' + r[C['Status']],
       tags[r[C['Loja de preferência']]] || IMPORT_DEFAULT_TAG,
