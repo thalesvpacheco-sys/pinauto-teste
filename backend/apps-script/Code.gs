@@ -69,15 +69,16 @@ function setup() {
 
 /* ---------- Importação no Mobigestor ---------- */
 
-// Tag de cada loja na importação: texto simples, sem # (pedido da Mobiauto). Na mensagem do WhatsApp (js/vip.js) a tag leva #.
+// Tag de cada loja na importação: a mesma da mensagem do WhatsApp (js/vip.js), sem o #.
+// O Mobigestor grava a tag da mensagem sem o # (teste de 09/12/2026); assim os dois caminhos caem na mesma tag.
 var IMPORT_TAGS = [
-  ['Pinauto Fiat Goiânia', 'Mega Feirao Goiania'],
-  ['Pinauto Fiat SLMB', 'Mega Feirao SLMB'],
-  ['Pinauto Porangatu', 'Mega Feirao Porangatu'],
-  ['Pinauto Fiat Uruaçu', 'Mega Feirao Uruacu'],
-  ['Pinauto Fiat Ceres', 'Mega Feirao Ceres']
+  ['Pinauto Fiat Goiânia', 'MEGAFEIRAOGOIANIA'],
+  ['Pinauto Fiat SLMB', 'MEGAFEIRAOSLMB'],
+  ['Pinauto Porangatu', 'MEGAFEIRAOPORANGATU'],
+  ['Pinauto Fiat Uruaçu', 'MEGAFEIRAOURUACU'],
+  ['Pinauto Fiat Ceres', 'MEGAFEIRAOCERES']
 ];
-var IMPORT_DEFAULT_TAG = 'Mega Feirao';
+var IMPORT_DEFAULT_TAG = 'MEGAFEIRAO';
 var IMPORT_CHANNEL = 'Landing page Mega Feirão';
 var IMPORT_DEPARTMENT = 'Venda de novos';
 
