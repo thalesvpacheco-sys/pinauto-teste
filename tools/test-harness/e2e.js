@@ -1,0 +1,42 @@
+// Teste de ponta a ponta contra o simulador (rode server.js antes).
+// Cadastro na LP → passaporte com QR → conferência com PIN → confirmar uso → uso repetido.
+const { chromium, devices } = require('playwright');
+const fs = require('fs');
+const STATE = __dirname + '/state.json';
+const txt = async (pg, sel) => (await pg.locator(sel).first().innerText()).replace(/\n/g, ' | ');
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ ...devices['Pixel 7'] });
+  const errs = [];
+  ctx.on('page', pg => pg.on('pageerror', e => errs.push(e.message)));
+  const p = await ctx.newPage();
+  await p.goto('http://localhost:8080/mega-feirao-da-virada/?utm_source=teste');
+  await p.waitForTimeout(800);
+  await p.fill('#f-name', 'Ana Paula Teste');
+  await p.fill('#f-phone', '629' + String(Date.now()).slice(-8));
+  await p.fill('#f-email', 'ana' + Date.now() + '@example.com');
+  await p.selectOption('#f-vehicle', 'pulse');
+  await p.selectOption('#f-store', 'goiania');
+  await p.check('input[name=processing]');
+  await p.click('.signup__submit');
+  await p.waitForURL(/\/passaporte\/\?t=/, { timeout: 10000 });
+  await p.waitForSelector('.pp-only-v .pp__qrimg svg');
+  console.log('passaporte:', await txt(p, '.pp-page__facts .mono'));
+  const token = new URL(p.url()).searchParams.get('t');
+  const v = await ctx.newPage();
+  await v.goto('http://localhost:8080/validar/?t=' + token);
+  await v.waitForSelector('#pinForm');
+  const pin = JSON.parse(fs.readFileSync(STATE)).Lojas[1][2];
+  await v.fill('#pin', pin); await v.click('#pinForm button');
+  await v.waitForSelector('#redeemForm');
+  console.log('com PIN:', await txt(v, '.vd__status'));
+  await v.fill('#seller', 'Vendedor Teste');
+  v.once('dialog', d => d.accept());
+  await v.click('#redeemForm button');
+  await v.waitForSelector('.vd__status--used');
+  console.log('após confirmar:', await txt(v, '.vd__status'));
+  await v.reload(); await v.waitForSelector('.vd__status');
+  console.log('de novo:', await txt(v, '.vd__status'));
+  console.log('erros:', errs.length ? errs : 'nenhum');
+  await b.close();
+})().catch(e => { console.error('FALHOU', e.message); process.exit(1); });

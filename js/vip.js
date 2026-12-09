@@ -16,7 +16,35 @@
     return fetch(API + '?' + new URLSearchParams(params).toString(), { redirect: 'follow' }).then(parse);
   }
 
+  // WhatsApp ligado ao Mobigestor (Mobiauto): a mensagem com a tag faz o lead entrar marcado no CRM.
+  // Números só com dígitos, com 55 + DDD (ex.: '5562999999999'). Loja sem número usa o 'default'.
+  // Enquanto não houver nenhum número, o botão não aparece. Ao mudar aqui, suba o ?v= deste arquivo nas páginas.
+  var WHATSAPP = {
+    tag: '#MEGAFEIRAO', // quem marcou "Ainda não decidi" a loja
+    default: '556235231999', // matriz Goiânia, para quem não escolheu loja
+    stores: {
+      'Pinauto Fiat Goiânia': { number: '556235231999', tag: '#MEGAFEIRAOGOIANIA' },
+      'Pinauto Fiat SLMB': { number: '556420181488', tag: '#MEGAFEIRAOSLMB' },
+      'Pinauto Porangatu': { number: '556236021198', tag: '#MEGAFEIRAOPORANGATU' },
+      'Pinauto Fiat Uruaçu': { number: '556236021151', tag: '#MEGAFEIRAOURUACU' },
+      'Pinauto Fiat Ceres': { number: '556236021128', tag: '#MEGAFEIRAOCERES' }
+    }
+  };
+  if (window.PINAUTO_VIP_WHATSAPP) WHATSAPP = window.PINAUTO_VIP_WHATSAPP; // usado só em testes locais
+
+  // Link wa.me para a loja do passaporte, ou null se não houver número configurado.
+  function whatsappLink(d) {
+    var s = (d.store && WHATSAPP.stores[d.store]) || {};
+    var number = String(s.number || WHATSAPP.default || '').replace(/\D/g, '');
+    if (!number) return null;
+    var tag = s.tag || WHATSAPP.tag;
+    var text = 'Olá! Gerei meu Passaporte VIP ' + d.code + ' para o Mega Feirão da Virada' +
+      (d.store ? ' na ' + d.store : '') + '. ' + tag;
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+  }
+
   window.PinautoVIP = {
+    whatsappLink: whatsappLink,
     // Chamado pelo formulário da LP. f = estado do formulário, touch = {first,last} com UTMs.
     submit: function (f, touch) {
       return post({

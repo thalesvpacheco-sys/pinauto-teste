@@ -51,6 +51,7 @@
   function render(d) {
     var link = location.origin + '/passaporte/?t=' + encodeURIComponent(token);
     var qr = qrSvg(location.origin + '/validar/?t=' + encodeURIComponent(token));
+    var wa = !d.used && window.PinautoVIP.whatsappLink ? window.PinautoVIP.whatsappLink(d) : null;
     var share = 'Meu Passaporte VIP do Mega Feirão da Virada Pinauto (17, 18 e 19/12): ' + link;
     document.title = 'Passaporte VIP de ' + d.firstName + ' · Mega Feirão da Virada';
     app.innerHTML =
@@ -66,6 +67,8 @@
       '<div><dt>Titular</dt><dd>' + esc(d.holder) + '</dd></div>' +
       '<div><dt>Loja</dt><dd>' + esc(d.store || 'Qualquer loja participante') + '</dd></div>' +
       '</dl>' +
+      (wa ? '<p class="pp-page__wa"><a class="btn" href="' + esc(wa) + '" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a>' +
+        '<span>Envie seu passaporte para um consultor Pinauto e já garanta seu atendimento no feirão.</span></p>' : '') +
       '<p class="pp-page__delivery">Guarde este link ou tire um print da tela. Ele é a sua credencial.</p>' +
       '</div>' +
       '<div class="pp-page__card"><div class="pp-only-h">' + card(d, 'h', qr) + '</div><div class="pp-only-v">' + card(d, 'v', qr) + '</div></div>' +
@@ -76,7 +79,7 @@
       '<li>Fechando a compra de um Fiat 0 km, você ganha R$ 500 em acessórios genuínos Fiat.</li>' +
       '</ol><p class="pp-page__store">Benefício pessoal, válido uma vez. Confira as <a href="/mega-feirao-da-virada/regulamento/">regras</a>.</p></div>' +
       '<div class="pp-page__actions no-print">' +
-      '<a class="btn" href="https://wa.me/?text=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">Enviar para meu WhatsApp</a>' +
+      '<a class="btn' + (wa ? ' btn--ghost' : '') + '" href="https://wa.me/?text=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">Enviar para meu WhatsApp</a>' +
       '<button class="btn btn--ghost" type="button" data-act="copy">Copiar link do passaporte</button>' +
       '<button class="btn btn--ghost" type="button" data-act="print">Imprimir / salvar PDF</button>' +
       '<p class="pp-page__hint">Dica: no WhatsApp, envie para você mesmo para ter o passaporte sempre à mão.</p>' +
