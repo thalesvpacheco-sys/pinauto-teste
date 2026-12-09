@@ -26,7 +26,7 @@
       'Pinauto Fiat Goiânia': { number: '556235231999', tag: '#MEGAFEIRAOGOIANIA' },
       'Pinauto Fiat SLMB': { number: '556420181488', tag: '#MEGAFEIRAOSLMB' },
       'Pinauto Porangatu': { number: '556236021198', tag: '#MEGAFEIRAOPORANGATU' },
-      'Pinauto Fiat Uruaçu': { number: '556236021151', tag: '#MEGAFEIRAOURUACU' },
+      'Pinauto Fiat Uruaçu': { number: '556223981914', tag: '#MEGAFEIRAOURUACU' },
       'Pinauto Fiat Ceres': { number: '556236021128', tag: '#MEGAFEIRAOCERES' }
     }
   };
