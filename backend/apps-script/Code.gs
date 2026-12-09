@@ -90,16 +90,21 @@ function setupImportacao() {
   sh.clear();
   sh.getRange(1, 1, 1, 6).setValues([['Nome', 'Telefone', 'Anotação', 'Tags', 'Canal', 'Departamento']]).setFontWeight('bold');
   sh.setFrozenRows(1);
-  var tags = '{' + IMPORT_TAGS.map(function (t) { return '"' + t[0] + '","' + t[1] + '"'; }).join(';') + '}';
-  var f = '=ARRAYFORMULA(IFERROR(FILTER({' +
-    'Cadastros!C2:C,' +
-    '"55"&REGEXREPLACE(Cadastros!D2:D,"[^0-9]",""),' +
-    '"Passaporte VIP "&Cadastros!B2:B&" | Modelo: "&Cadastros!F2:F&" | Loja: "&Cadastros!G2:G&" | Cadastro: "&Cadastros!A2:A&" | Status: "&Cadastros!I2:I,' +
-    'IFERROR(VLOOKUP(Cadastros!G2:G,' + tags + ',2,FALSE),"' + IMPORT_DEFAULT_TAG + '"),' +
-    '"' + IMPORT_CHANNEL + '"&IF(Cadastros!M2:M<>""," ("&Cadastros!M2:M&")",""),' +
-    'IF(Cadastros!C2:C<>"","' + IMPORT_DEPARTMENT + '","")' +
-    '},Cadastros!C2:C<>""),""))';
-  sh.getRange('A2').setFormula(f);
+  // Uma fórmula por coluna, sem chaves { }: chaves mudam de separador conforme o idioma da planilha.
+  var ok = 'Cadastros!C2:C<>""';
+  var col = function (expr) { return '=IFERROR(ARRAYFORMULA(FILTER(' + expr + ',' + ok + ')),"")'; };
+  var tag = IMPORT_TAGS.reduceRight(function (acc, t) {
+    return 'IF(Cadastros!G2:G="' + t[0] + '","' + t[1] + '",' + acc + ')';
+  }, '"' + IMPORT_DEFAULT_TAG + '"');
+  var formulas = [
+    col('Cadastros!C2:C'),
+    col('"55"&REGEXREPLACE(Cadastros!D2:D,"[^0-9]","")'),
+    col('"Passaporte VIP "&Cadastros!B2:B&" | Modelo: "&Cadastros!F2:F&" | Loja: "&Cadastros!G2:G&" | Cadastro: "&Cadastros!A2:A&" | Status: "&Cadastros!I2:I'),
+    col(tag),
+    col('"' + IMPORT_CHANNEL + '"&IF(Cadastros!M2:M<>""," ("&Cadastros!M2:M&")","")'),
+    col('IF(Cadastros!C2:C<>"","' + IMPORT_DEPARTMENT + '","")')
+  ];
+  formulas.forEach(function (f, i) { sh.getRange(2, i + 1).setFormula(f); });
   sh.getRange('B:B').setNumberFormat('@');
 }
 
