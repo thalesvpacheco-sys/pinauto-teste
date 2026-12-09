@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#061d3e"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Meu Passaporte VIP · Mega Feirão da Virada</title>
+<link rel="icon" href="/favicon.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/_next/static/css/6ab43f06f1afca68.css"/>
+<link rel="stylesheet" href="/_next/static/css/34edb5334f575b85.css"/>
+<link rel="stylesheet" href="/_next/static/css/b8f6ed20a13fc777.css"/>
+<link rel="stylesheet" href="/css/passaporte-card.css?v=1"/>
+<style>
+.pp-wrap{width:min(1240px,100% - 2 * var(--gutter));margin-inline:auto;padding-top:calc(var(--header-h) + 36px)}
+.pp-page__card .pp{max-width:620px;margin-inline:auto}
+.pp-page__card .pp-only-v .pp{max-width:420px}
+.pp-page__actions{display:grid;gap:12px}
+.pp-page__actions .btn{width:100%}
+.pp-page__hint{margin:4px 0 0;font-size:14px;color:var(--silver-400)}
+.pp-page__used{margin:0 0 18px;padding:12px 16px;border-left:3px solid #ffd23f;background:rgba(255,210,63,.08);color:#fff;font-weight:600}
+.pp__stamp--used{color:#fff}
+/* ajustes do cartão vertical (celular): título em 2 linhas e senha ao lado do QR */
+.pp--v .pp__fields{top:66cqw}
+.pp--v .pp__code{bottom:13cqw}
+.pp--v .pp__code strong{font-size:6.2cqw}
+.pp-state{min-height:50vh;display:grid;place-content:center;text-align:center;gap:14px;color:var(--silver-200)}
+.pp-state h1{margin:0;font-size:clamp(26px,4vw,40px);font-style:italic;font-weight:900;color:#fff}
+.pp-state .btn{justify-self:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#061d3e;padding:10px 16px;font-weight:700;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80}
+.toast.is-on{opacity:1}
+.spin{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin 700ms linear infinite;justify-self:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media print{.hd,.toast{display:none!important}.pp-wrap{padding:0}}
+</style>
+<script src="/js/qrcode.js?v=1" defer></script>
+<script src="/js/vip.js?v=1" defer></script>
+<script src="/js/passaporte.js?v=1" defer></script>
+</head>
+<body>
+<header class="hd hd--solid no-print"><div class="hd__in"><a href="/mega-feirao-da-virada/" class="hd__brand" aria-label="FIAT Pinauto · início"><img src="/kv/lockup-fiat-pinauto.webp" width="1021" height="149" alt="FIAT | Pinauto"/></a><p class="hd__camp"><span>Mega Feirão da Virada</span> <b>17, 18 e 19 · dez</b></p><a href="/mega-feirao-da-virada/regulamento/" class="btn hd__cta">Regulamento</a></div></header>
+<main class="pp-page" id="conteudo"><div class="pp-page__sky" aria-hidden="true"></div>
+<div class="pp-wrap" id="app">
+  <div class="pp-state" role="status"><span class="spin" aria-hidden="true"></span><p>Carregando seu Passaporte VIP…</p></div>
+</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

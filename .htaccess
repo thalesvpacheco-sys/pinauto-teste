@@ -7,5 +7,7 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
+# Código do backend (Apps Script) fica no repositório, mas não é servido
+RedirectMatch 404 ^/backend(/|$)
 RedirectMatch 302 ^/$ /mega-feirao-da-virada/
 RedirectMatch 302 ^/regulamento/?$ /mega-feirao-da-virada/regulamento/
